@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinicius Barbery - Início</title>
+  <style>
+    :root {
+      --primary: #facc15;
+      --primary-strong: #f97316;
+      --accent: #22c55e;
+      --bg: #020617;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(17, 24, 39, 0.96);
+      --card-border: rgba(148, 163, 184, 0.4);
+      --line: rgba(55, 65, 81, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.94));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top {
+      padding: 24px 22px 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(250, 204, 21, 0.16), transparent 50%),
+        radial-gradient(circle at bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid rgba(250, 204, 21, 0.9);
+      margin: 0 auto 10px;
+      overflow: hidden;
+      box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.35),
+        0 0 40px rgba(248, 113, 113, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .meta strong {
+      color: var(--primary);
+    }
+
+    .content {
+      padding: 16px 14px 18px;
+      overflow-y: auto;
+      max-height: 520px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+      padding: 14px 14px 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .panel-title strong {
+      color: var(--primary);
+    }
+
+    .panel-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .btn-large {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(248, 250, 252, 0.06);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn-large-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #020617;
+    }
+
+    .btn-large-whats {
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.35), rgba(15, 23, 42, 1));
+      color: #e5e7eb;
+      border: 1px solid rgba(34, 197, 94, 0.75);
+    }
+
+    .btn-large:active {
+      transform: scale(0.97) translateY(1px);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.95),
+        0 0 0 1px rgba(248, 250, 252, 0.02);
+      filter: brightness(0.97);
+    }
+
+    .btn-subtitle {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    /* Ícone WhatsApp */
+    .whats-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #25d366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(37, 211, 102, 0.6);
+    }
+
+    .whats-phone {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 2px solid #ffffff;
+      border-top-color: transparent;
+      border-left-color: transparent;
+      transform: rotate(45deg);
+      position: relative;
+    }
+
+    .whats-phone::after {
+      content: "";
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      top: -2px;
+      right: -1px;
+    }
+
+    /* bolha */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(248, 250, 252, 0.5), transparent 70%);
+      animation: bubbleEffect 0.6s ease-out forwards;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes bubbleEffect {
+      from { width: 0; height: 0; opacity: 0.7; }
+      to { width: 240px; height: 240px; opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .app { border-radius: 22px; }
+      .content { max-height: calc(100vh - 190px); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="top">
+    <div class="avatar">
+      <img src="logo.png" alt="Logo Vinicius Barbery">
+    </div>
+    <div class="name">VINICIUS BARBERY</div>
+    <div class="tagline">Barbearia • Grooming • Estilo</div>
+    <div class="meta">
+      <strong>Rio de Janeiro - RJ</strong><br>
+      Atendimento com horário marcado<br>
+      WhatsApp: <strong>(21) 99973-8778</strong>
+    </div>
+  </section>
+
+  <main class="content">
+    <section class="panel">
+      <div class="panel-title"><strong>Agendamentos</strong> rápidos</div>
+      <p class="panel-text">
+        Escolha como prefere marcar seu horário na <strong>Vinicius Barbery</strong>.
+      </p>
+
+      <div style="margin-top: 12px;">
+        <button id="btn-agendar-site" class="btn-large btn-large-primary bubble-btn">
+          <span>Agendar pelo site</span>
+        </button>
+
+        <button id="btn-agendar-whatsapp" class="btn-large btn-large-whats bubble-btn">
+          <span class="whats-circle"><span class="whats-phone"></span></span>
+          <span>
+            Agende pelo WhatsApp
+            <div class="btn-subtitle">Converse direto pelo número (21) 99973-8778</div>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><strong>Serviços</strong> principais</div>
+      <p class="panel-text">
+        • Somente Corte – 35 R$<br>
+        • Corte e Barba (Combo) – 60 R$<br>
+        • Sobrancelha – 15 R$<br>
+        • Barba – 30 R$<br>
+        • Pigmentação Cabelo – 30 R$<br>
+        • Pigmentação Barba – 30 R$<br><br>
+        Consulte disponibilidade de horários pelo site ou diretamente pelo <strong>WhatsApp</strong>.
+      </p>
+    </section>
+  </main>
+</div>
+
+<script>
+  const whatsappNumber = "5521999738778";
+
+  function addBubbleEffect(event, element) {
+    const rect = element.getBoundingClientRect();
+    const bubble = document.createElement("span");
+    bubble.classList.add("bubble");
+    bubble.style.left = (event.clientX - rect.left) + "px";
+    bubble.style.top = (event.clientY - rect.top) + "px";
+    element.appendChild(bubble);
+    bubble.addEventListener("animationend", () => bubble.remove());
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".bubble-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => addBubbleEffect(e, btn));
+      btn.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        addBubbleEffect(t, btn);
+      }, { passive: true });
+    });
+
+    document.getElementById("btn-agendar-site").addEventListener("click", () => {
+      window.location.href = "login.html";
+    });
+
+    document.getElementById("btn-agendar-whatsapp").addEventListener("click", () => {
+      const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent("Olá, gostaria de agendar um horário na Vinicius Barbery.")}`;
+      window.open(url, "_blank");
+    });
+  });
+</script>
+</body>
+</html>

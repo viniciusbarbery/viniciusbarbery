@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinicius Barbery - Login e Agendamento</title>
+  <style>
+    :root {
+      --bg-top: #050608;
+      --bg-bottom: #111827;
+      --card-bg: rgba(17, 24, 39, 0.96);
+      --card-border: rgba(148, 163, 184, 0.4);
+      --primary: #facc15;
+      --primary-strong: #f97316;
+      --accent: #22c55e;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --danger: #ef4444;
+      --line: rgba(55, 65, 81, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.94));
+      border-radius: 28px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top {
+      padding: 24px 22px 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(250, 204, 21, 0.16), transparent 50%),
+        radial-gradient(circle at bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 1));
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      font-size: 11px;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid rgba(250, 204, 21, 0.9);
+      margin: 0 auto 8px;
+      overflow: hidden;
+      box-shadow:
+        0 0 18px rgba(250, 204, 21, 0.35),
+        0 0 40px rgba(248, 113, 113, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+
+    .name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* menu 3 pontinhos */
+    .menu-trigger {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      display: none; /* só mostra depois do login */
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .menu-trigger span {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      box-shadow:
+        0 -5px 0 #e5e7eb,
+        0 5px 0 #e5e7eb;
+    }
+
+    .menu-panel {
+      position: absolute;
+      top: 48px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      padding: 6px 0;
+      min-width: 150px;
+      display: none;
+      z-index: 20;
+    }
+
+    .menu-item {
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      background: transparent;
+      border: none;
+      width: 100%;
+    }
+
+    .menu-item:hover {
+      background: rgba(31, 41, 55, 0.9);
+      color: #f9fafb;
+    }
+
+    .content {
+      padding: 16px 14px 18px;
+      overflow-y: auto;
+      max-height: 520px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .panel {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+      padding: 14px 14px 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .panel-title strong { color: var(--primary); }
+
+    .panel-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .tabs-inner {
+      display: inline-flex;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 3px;
+      background: rgba(15, 23, 42, 0.9);
+      margin-top: 2px;
+    }
+
+    .tab-inner-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 5px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .tab-inner-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #020617;
+    }
+
+    .inner-section { display: none; margin-top: 8px; }
+    .inner-section.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .field { text-align: left; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.7);
+      background: #020617;
+    }
+
+    .field-inline {
+      display: flex;
+      gap: 8px;
+    }
+    .field-inline .field { flex: 1; }
+
+    .btn-small {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #020617;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(248, 250, 252, 0.04);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-small:active {
+      transform: scale(0.98) translateY(1px);
+      box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(248, 250, 252, 0.02);
+      filter: brightness(0.97);
+    }
+
+    .hint {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .hint strong { color: var(--primary); }
+
+    .error {
+      font-size: 10px;
+      color: var(--danger);
+      margin-top: 4px;
+    }
+
+    .success {
+      font-size: 10px;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .badge-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    /* AGENDAMENTO */
+    .schedule-wrapper {
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .schedule-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
+    }
+
+    .days {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .day-btn {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.94);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-btn strong { font-size: 11px; }
+
+    .day-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #020617;
+      border-color: transparent;
+    }
+
+    .hours {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .hours.active { display: flex; }
+
+    .hour-btn {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.98);
+      color: var(--text-main);
+      font-size: 11px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hour-btn.selected {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #020617;
+      border-color: transparent;
+    }
+
+    .services-list {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .service-item {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.96);
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-item span.price {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .service-item.selected {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(15, 23, 42, 1));
+      border-color: var(--primary);
+    }
+
+    .summary {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .summary strong { color: var(--primary); }
+
+    /* Ícone WhatsApp no botão final */
+    .whats-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #25d366;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 8px rgba(37, 211, 102, 0.6);
+    }
+
+    .whats-phone {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      border: 2px solid #ffffff;
+      border-top-color: transparent;
+      border-left-color: transparent;
+      transform: rotate(45deg);
+      position: relative;
+    }
+
+    .whats-phone::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #ffffff;
+      top: -1px;
+      right: -1px;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(248, 250, 252, 0.5), transparent 70%);
+      animation: bubbleEffect 0.6s ease-out forwards;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes bubbleEffect {
+      from { width: 0; height: 0; opacity: 0.7; }
+      to { width: 240px; height: 240px; opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .app { border-radius: 22px; }
+      .content { max-height: calc(100vh - 190px); }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="top">
+    <button class="back-btn" id="btn-voltar">&larr; Início</button>
+
+    <div class="menu-trigger" id="menu-trigger">
+      <span></span>
+    </div>
+    <div class="menu-panel" id="menu-panel">
+      <button class="menu-item" data-go="conta">Conta</button>
+      <button class="menu-item" data-go="agendamento">Agendamento</button>
+      <button class="menu-item" data-go="sair">Sair</button>
+    </div>
+
+    <div class="avatar">
+      <img src="logo.png" alt="Logo Vinicius Barbery">
+    </div>
+    <div class="name">VINICIUS BARBERY</div>
+    <div class="tagline">Login • Agendamento Online</div>
+  </section>
+
+  <main class="content">
+    <!-- TELA CONTA -->
+    <section id="screen-conta" class="screen active">
+      <div class="panel">
+        <div class="panel-title"><strong>Conta</strong> / Acesso</div>
+
+        <div class="tabs-inner">
+          <button class="tab-inner-btn active" data-inner="cadastro">Cadastrar</button>
+          <button class="tab-inner-btn" data-inner="login">Entrar</button>
+        </div>
+
+        <div id="section-cadastro" class="inner-section active">
+          <div class="form-grid">
+            <div class="field">
+              <label for="reg-nome">Nome completo</label>
+              <input type="text" id="reg-nome" placeholder="Seu nome completo" />
+            </div>
+            <div class="field">
+              <label for="reg-email">E-mail</label>
+              <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" />
+            </div>
+            <div class="field-inline">
+              <div class="field">
+                <label for="reg-phone">Telefone</label>
+                <input type="tel" id="reg-phone" placeholder="(21) 99999-9999" />
+              </div>
+              <div class="field">
+                <label for="reg-birth">Nascimento</label>
+                <input type="date" id="reg-birth" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-pass">Senha</label>
+              <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" />
+            </div>
+          </div>
+
+          <button id="btn-cadastrar" class="btn-small bubble-btn" style="margin-top: 8px;">
+            Concluir cadastro
+          </button>
+
+          <div id="cadastro-msg" class="hint">
+            Seus dados ficam salvos neste navegador. O login é renovado a cada <strong>30 dias</strong>.
+          </div>
+        </div>
+
+        <div id="section-login" class="inner-section">
+          <div class="form-grid">
+            <div class="field">
+              <label for="login-email">E-mail</label>
+              <input type="email" id="login-email" placeholder="seuemail@exemplo.com" />
+            </div>
+            <div class="field">
+              <label for="login-pass">Senha</label>
+              <input type="password" id="login-pass" placeholder="Sua senha" />
+            </div>
+          </div>
+
+          <button id="btn-entrar" class="btn-small bubble-btn" style="margin-top: 8px;">
+            Entrar
+          </button>
+
+          <div id="login-msg" class="hint">
+            O acesso expira automaticamente a cada <strong>30 dias</strong>.
+          </div>
+        </div>
+
+        <div id="sessao-status">
+          <span class="badge-login" id="badge-login">
+            <span class="badge-dot"></span>
+            <span>Não autenticado</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA AGENDAMENTO -->
+    <section id="screen-agendamento" class="screen">
+      <div class="panel">
+        <div class="panel-title"><strong>Agendamento</strong> / Horário</div>
+        <div class="schedule-wrapper">
+          <p class="panel-text">
+            Selecione um <strong>serviço</strong>, um <strong>dia útil</strong> e o <strong>horário</strong>. Depois finalize pelo WhatsApp.
+          </p>
+
+          <div class="schedule-section-title">Serviços</div>
+          <div class="services-list" id="services-list">
+            <div class="service-item" data-service="Somente Corte" data-price="35">
+              <span>Somente Corte</span>
+              <span class="price">35 R$</span>
+            </div>
+            <div class="service-item" data-service="Corte e Barba (Combo)" data-price="60">
+              <span>Corte e Barba (Combo)</span>
+              <span class="price">60 R$</span>
+            </div>
+            <div class="service-item" data-service="Sobrancelha" data-price="15">
+              <span>Sobrancelha</span>
+              <span class="price">15 R$</span>
+            </div>
+            <div class="service-item" data-service="Barba" data-price="30">
+              <span>Barba</span>
+              <span class="price">30 R$</span>
+            </div>
+            <div class="service-item" data-service="Pigmentação Cabelo" data-price="30">
+              <span>Pigmentação Cabelo</span>
+              <span class="price">30 R$</span>
+            </div>
+            <div class="service-item" data-service="Pigmentação Barba" data-price="30">
+              <span>Pigmentação Barba</span>
+              <span class="price">30 R$</span>
+            </div>
+          </div>
+
+          <div class="schedule-section-title">Dia</div>
+          <div class="days" id="days-container">
+            <button class="day-btn bubble-btn" data-day="Segunda">
+              <strong>Seg</strong> - Segunda
+            </button>
+            <button class="day-btn bubble-btn" data-day="Terça">
+              <strong>Ter</strong> - Terça
+            </button>
+            <button class="day-btn bubble-btn" data-day="Quarta">
+              <strong>Qua</strong> - Quarta
+            </button>
+            <button class="day-btn bubble-btn" data-day="Quinta">
+              <strong>Qui</strong> - Quinta
+            </button>
+            <button class="day-btn bubble-btn" data-day="Sexta">
+              <strong>Sex</strong> - Sexta
+            </button>
+          </div>
+
+          <div class="schedule-section-title">Horário</div>
+          <div class="hours" id="hours-container"></div>
+
+          <div class="summary" id="summary">
+            Faça login, escolha serviço, dia e horário para montar seu agendamento.
+          </div>
+
+          <button id="btn-finalizar-whatsapp" class="btn-small bubble-btn" style="margin-top: 8px;">
+            <span class="whats-circle"><span class="whats-phone"></span></span>
+            <span>Finalizar pelo WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const whatsappNumber = "5521999738778";
+
+  /* ========= EFEITO BOLHA ========= */
+  function addBubbleEffect(event, element) {
+    const rect = element.getBoundingClientRect();
+    const bubble = document.createElement("span");
+    bubble.classList.add("bubble");
+    bubble.style.left = (event.clientX - rect.left) + "px";
+    bubble.style.top = (event.clientY - rect.top) + "px";
+    element.appendChild(bubble);
+    bubble.addEventListener("animationend", () => bubble.remove());
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll(".bubble-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => addBubbleEffect(e, btn));
+      btn.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        addBubbleEffect(t, btn);
+      }, { passive: true });
+    });
+  });
+
+  /* ========= TELAS INTERNAS ========= */
+  const screenConta        = document.getElementById("screen-conta");
+  const screenAgendamento  = document.getElementById("screen-agendamento");
+
+  function showScreen(id) {
+    screenConta.classList.remove("active");
+    screenAgendamento.classList.remove("active");
+    if (id === "conta")       screenConta.classList.add("active");
+    if (id === "agendamento") screenAgendamento.classList.add("active");
+  }
+
+  /* Voltar para o index */
+  document.getElementById("btn-voltar").addEventListener("click", () => {
+    window.location.href = "index.html";
+  });
+
+  /* ========= MENU 3 PONTINHOS ========= */
+  const menuTrigger = document.getElementById("menu-trigger");
+  const menuPanel   = document.getElementById("menu-panel");
+
+  menuTrigger.addEventListener("click", () => {
+    menuPanel.style.display = menuPanel.style.display === "block" ? "none" : "block";
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menuPanel.contains(e.target) && e.target !== menuTrigger && !menuTrigger.contains(e.target)) {
+      menuPanel.style.display = "none";
+    }
+  });
+
+  document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+      const go = item.dataset.go;
+      if (go === "conta")        showScreen("conta");
+      if (go === "agendamento") showScreen("agendamento");
+      if (go === "sair") {
+        destroySession();
+        alert("Sessão encerrada. Você pode entrar novamente quando quiser.");
+        showScreen("conta");
+      }
+      menuPanel.style.display = "none";
+    });
+  });
+
+  /* ========= TABS INTERNAS CADASTRO/LOGIN ========= */
+  const innerTabs       = document.querySelectorAll(".tab-inner-btn");
+  const sectionCadastro = document.getElementById("section-cadastro");
+  const sectionLogin    = document.getElementById("section-login");
+
+  innerTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      innerTabs.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      sectionCadastro.classList.remove("active");
+      sectionLogin.classList.remove("active");
+      if (btn.dataset.inner === "cadastro") sectionCadastro.classList.add("active");
+      if (btn.dataset.inner === "login")    sectionLogin.classList.add("active");
+    });
+  });
+
+  /* ========= LOGIN LOCAL (PERSISTENTE) ========= */
+  const USERS_KEY   = "vb_users";
+  const SESSION_KEY = "vb_session";
+  const SESSION_DAYS = 30;
+
+  function loadUsers() {
+    const raw = localStorage.getItem(USERS_KEY);
+    if (!raw) return [];
+    try { return JSON.parse(raw); } catch { return []; }
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  function createSession(email) {
+    const now = new Date();
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ email, loginAt: now.toISOString() }));
+    updateSessionBadge();
+    menuTrigger.style.display = "flex";
+  }
+
+  function destroySession() {
+    localStorage.removeItem(SESSION_KEY);
+    updateSessionBadge();
+    menuTrigger.style.display = "none";
+  }
+
+  function getSession() {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    try {
+      const s = JSON.parse(raw);
+      if (!s.email || !s.loginAt) return null;
+      const loginDate = new Date(s.loginAt);
+      const diffDays  = (new Date() - loginDate) / (1000 * 60 * 60 * 24);
+      if (diffDays > SESSION_DAYS) { destroySession(); return null; }
+      return s;
+    } catch { return null; }
+  }
+
+  function updateSessionBadge() {
+    const badge   = document.getElementById("badge-login");
+    const session = getSession();
+    if (session) {
+      const users = loadUsers();
+      const u     = users.find(x => x.email === session.email);
+      const name  = u ? u.nome.split(" ")[0] : session.email;
+      badge.innerHTML =
+        `<span class="badge-dot" style="background:#22c55e;"></span>
+         <span>Logado como <strong>${name}</strong> (até ${SESSION_DAYS} dias)</span>`;
+    } else {
+      badge.innerHTML =
+        `<span class="badge-dot"></span>
+         <span>Não autenticado</span>`;
+    }
+  }
+
+  /* Estado inicial: se já houver sessão válida, abre direto em agendamento */
+  updateSessionBadge();
+  if (getSession()) {
+    menuTrigger.style.display = "flex";
+    showScreen("agendamento");
+  } else {
+    menuTrigger.style.display = "none";
+    showScreen("conta");
+  }
+
+  /* ========= CADASTRO ========= */
+  const cadastroMsg = document.getElementById("cadastro-msg");
+
+  document.getElementById("btn-cadastrar").addEventListener("click", () => {
+    const nome  = document.getElementById("reg-nome").value.trim();
+    const email = document.getElementById("reg-email").value.trim().toLowerCase();
+    const phone = document.getElementById("reg-phone").value.trim();
+    const birth = document.getElementById("reg-birth").value.trim();
+    const pass  = document.getElementById("reg-pass").value;
+
+    cadastroMsg.className = "hint";
+
+    if (!nome || !email || !phone || !birth || !pass) {
+      cadastroMsg.className = "error";
+      cadastroMsg.textContent = "Preencha todos os campos.";
+      return;
+    }
+    if (pass.length < 6) {
+      cadastroMsg.className = "error";
+      cadastroMsg.textContent = "A senha deve ter pelo menos 6 caracteres.";
+      return;
+    }
+
+    const users    = loadUsers();
+    const existing = users.find(u => u.email === email);
+
+    if (existing) {
+      cadastroMsg.className = "error";
+      cadastroMsg.textContent = "Este e-mail já foi cadastrado. Use a aba ENTRAR.";
+      document.getElementById("login-email").value = email;
+      document.querySelector('.tab-inner-btn[data-inner="login"]').click();
+      return;
+    }
+
+    users.push({ nome, email, phone, birth, pass });
+    saveUsers(users);
+
+    cadastroMsg.className = "success";
+    cadastroMsg.textContent = "Cadastro realizado com sucesso! Agora use a aba ENTRAR para logar.";
+    document.getElementById("reg-pass").value = "";
+    document.getElementById("login-email").value = email;
+    document.querySelector('.tab-inner-btn[data-inner="login"]').click();
+  });
+
+  /* ========= LOGIN ========= */
+  const loginMsg = document.getElementById("login-msg");
+
+  document.getElementById("btn-entrar").addEventListener("click", () => {
+    const email = document.getElementById("login-email").value.trim().toLowerCase();
+    const pass  = document.getElementById("login-pass").value;
+
+    loginMsg.className = "hint";
+
+    if (!email || !pass) {
+      loginMsg.className = "error";
+      loginMsg.textContent = "Informe e-mail e senha.";
+      return;
+    }
+
+    const users = loadUsers();
+    const user  = users.find(u => u.email === email);
+
+    if (!user) {
+      loginMsg.className = "error";
+      loginMsg.textContent = "Este e-mail ainda não foi cadastrado.";
+      return;
+    }
+
+    if (user.pass !== pass) {
+      loginMsg.className = "error";
+      loginMsg.textContent = "Senha incorreta.";
+      return;
+    }
+
+    createSession(email);
+    loginMsg.className = "success";
+    loginMsg.textContent = "Login realizado. Você já pode agendar.";
+    showScreen("agendamento");
+  });
+
+  /* ========= AGENDAMENTO ========= */
+  const daysContainer     = document.getElementById("days-container");
+  const hoursContainer    = document.getElementById("hours-container");
+  const summary           = document.getElementById("summary");
+  const btnFinalizarWhats = document.getElementById("btn-finalizar-whatsapp");
+  const servicesList      = document.getElementById("services-list");
+
+  const hours = [
+    "09:00","09:30","10:00","10:30",
+    "11:00","11:30","14:00","14:30",
+    "15:00","15:30","16:00","16:30",
+    "17:00","17:30","18:00"
+  ];
+
+  let selectedDay     = null;
+  let selectedHour    = null;
+  let selectedService = null;
+  let selectedPrice   = null;
+
+  function renderHours() {
+    hoursContainer.innerHTML = "";
+    hours.forEach(h => {
+      const btn = document.createElement("button");
+      btn.className = "hour-btn bubble-btn";
+      btn.textContent = h;
+      btn.addEventListener("click", (e) => {
+        document.querySelectorAll(".hour-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedHour = h;
+        addBubbleEffect(e, btn);
+        updateSummary();
+      });
+      btn.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        addBubbleEffect(t, btn);
+      }, { passive: true });
+      hoursContainer.appendChild(btn);
+    });
+    hoursContainer.classList.add("active");
+  }
+
+  function updateSummary() {
+    const session = getSession();
+    if (!session) {
+      summary.innerHTML = `Para agendar, faça <strong>login</strong> na tela de <strong>Conta</strong>.`;
+      return;
+    }
+
+    if (selectedService && selectedDay && selectedHour) {
+      summary.innerHTML =
+        `Serviço: <strong>${selectedService} (${selectedPrice} R$)</strong><br>` +
+        `Dia: <strong>${selectedDay}</strong><br>` +
+        `Horário: <strong>${selectedHour}</strong><br>` +
+        `Clique em <strong>"Finalizar pelo WhatsApp"</strong> para enviar os detalhes.`;
+    } else if (!selectedService) {
+      summary.innerHTML = `Selecione um <strong>serviço</strong> para começar seu agendamento.`;
+    } else if (selectedService && selectedDay && !selectedHour) {
+      summary.innerHTML =
+        `Serviço selecionado: <strong>${selectedService}</strong>. ` +
+        `Agora escolha um <strong>horário</strong> para o dia escolhido.`;
+    } else if (selectedService && !selectedDay) {
+      summary.innerHTML =
+        `Serviço selecionado: <strong>${selectedService}</strong>. ` +
+        `Agora selecione um <strong>dia</strong> e depois um <strong>horário</strong>.`;
+    }
+  }
+
+  servicesList.querySelectorAll(".service-item").forEach(item => {
+    item.addEventListener("click", (e) => {
+      const session = getSession();
+      if (!session) {
+        alert("Para agendar, faça login primeiro na tela de CONTA.");
+        showScreen("conta");
+        return;
+      }
+      servicesList.querySelectorAll(".service-item").forEach(i => i.classList.remove("selected"));
+      item.classList.add("selected");
+      selectedService = item.dataset.service;
+      selectedPrice   = item.dataset.price;
+      addBubbleEffect(e, item);
+      updateSummary();
+    });
+  });
+
+  daysContainer.querySelectorAll(".day-btn").forEach(dayBtn => {
+    dayBtn.addEventListener("click", (e) => {
+      const session = getSession();
+      if (!session) {
+        alert("Para agendar, faça login primeiro na tela de CONTA.");
+        showScreen("conta");
+        return;
+      }
+      daysContainer.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
+      dayBtn.classList.add("active");
+      selectedDay   = dayBtn.dataset.day;
+      selectedHour  = null;
+      hoursContainer.classList.remove("active");
+      renderHours();
+      updateSummary();
+      addBubbleEffect(e, dayBtn);
+    });
+    dayBtn.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      addBubbleEffect(t, dayBtn);
+    }, { passive: true });
+  });
+
+  btnFinalizarWhats.addEventListener("click", () => {
+    const session = getSession();
+    if (!session) {
+      alert("Para finalizar o agendamento, faça login primeiro.");
+      showScreen("conta");
+      return;
+    }
+    if (!selectedService || !selectedDay || !selectedHour) {
+      alert("Selecione serviço, dia e horário antes de finalizar.");
+      return;
+    }
+
+    const users = loadUsers();
+    const user  = users.find(u => u.email === session.email);
+    const nome  = user ? user.nome : "Cliente";
+
+    const msg =
+      `Olá, sou ${nome}.\n\n` +
+      `Gostaria de confirmar o seguinte agendamento na Vinicius Barbery:\n\n` +
+      `Serviço: ${selectedService} (${selectedPrice} R$)\n` +
+      `Dia: ${selectedDay}\n` +
+      `Horário: ${selectedHour}\n\n` +
+      `Telefone de contato: ${user ? user.phone : ""}\n\nObrigado!`;
+
+    const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  });
+
+  if (getSession()) {
+    menuTrigger.style.display = "flex";
+    showScreen("agendamento");
+    updateSummary();
+  }
+</script>
+</body>
+</html>
